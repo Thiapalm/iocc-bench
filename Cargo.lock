@@ -160,7 +160,7 @@ dependencies = [
 [[package]]
 name = "iocc-bus"
 version = "0.1.0"
-source = "git+https://github.com/Thiapalm/iocc?branch=tui#31d1b43b2b4a76c447ac3199f93f8270565c18eb"
+source = "git+https://github.com/Thiapalm/iocc?tag=v1.3.0#c92ebd427758810d25d1cdbf89c425c37382232f"
 dependencies = [
  "serde",
  "serde_json",
