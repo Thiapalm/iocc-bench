@@ -13,6 +13,7 @@
 //! The [`iocc_bus`] crate implements the broker protocol, so this file only
 //! chooses the transport and hides the difference behind `read`/`write`.
 
+#[cfg(unix)]
 use std::path::PathBuf;
 use std::time::Duration;
 
