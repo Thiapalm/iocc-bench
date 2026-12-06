@@ -64,7 +64,7 @@ fi
 if [ -n "$IOCC_BIN" ]; then
     echo "==> Adding the bench section to the iocc config"
     if ! "$IOCC_BIN" config import "$CONFIG_EXAMPLE"; then
-        echo "warning: could not update the iocc config (iocc 1.2.0 or newer is required)." >&2
+        echo "warning: could not update the iocc config (iocc 1.3.0 or newer is required)." >&2
         echo "         Add the 'bench:' section of ${CONFIG_EXAMPLE} by hand." >&2
     fi
 else

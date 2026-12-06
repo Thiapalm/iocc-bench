@@ -108,11 +108,11 @@ values saved in `config.yaml` as defaults. It applies the direction to the chip 
 values in `bench.ignition`, so the next prompt shows them.
 
 The plugin describes itself through `--iocc-manifest`; see
-[`docs/tui-plugins.md`](https://github.com/Thiapalm/iocc/blob/tui/docs/tui-plugins.md) for the protocol. Pinning, zooming and CSV
+[`docs/tui-plugins.md`](https://github.com/Thiapalm/iocc/blob/v1.3.0/docs/tui-plugins.md) for the protocol. Pinning, zooming and CSV
 recording work as in the other plugins: `[`/`]` selects a panel, `p` pins it, `x` unpins it and
-`g` records the pinned `metrics` panels. The TUI panels require iocc 1.1.0 or newer; the fixed
-`0..1` graph axis uses the `views[].min`/`max` fields added to iocc after 1.2.0. Older versions
-still draw the graph, but with a padded axis.
+`g` records the pinned `metrics` panels. The plugin works with iocc 1.1.0 or newer, but 1.3.0 is
+recommended: it adds the fixed `0..1` graph axis (`views[].min`/`max` fields) and automatic broker
+detection on the command line. On 1.2.0 the graph is still drawn, but with a padded axis.
 
 ### Command line and the broker
 
@@ -131,15 +131,15 @@ exports one) or `--broker`/`--via-tui` to require a running broker. The socket i
 
 ### Dependency
 
-The plugin uses [`iocc-bus`](https://github.com/Thiapalm/iocc/tree/tui/iocc-bus) for the broker
-client. The crate is not published on crates.io yet, so `Cargo.toml` points at the `tui` branch:
+The plugin uses [`iocc-bus`](https://github.com/Thiapalm/iocc/tree/v1.3.0/iocc-bus) for the broker
+client. The crate is not published on crates.io yet, so `Cargo.toml` points at the `v1.3.0` tag:
 
 ```toml
-iocc-bus = { git = "https://github.com/Thiapalm/iocc", branch = "tui" }
+iocc-bus = { git = "https://github.com/Thiapalm/iocc", tag = "v1.3.0" }
 ```
 
-After the release, replace `branch = "tui"` with the matching tag. For local development next to a
-checkout of iocc, a `path` dependency also works:
+Use `branch = "master"` instead of `tag` to follow the development version. For local development
+next to a checkout of iocc, a `path` dependency also works:
 
 ```toml
 iocc-bus = { version = "0.1.0", path = "../iocc/iocc-bus" }
